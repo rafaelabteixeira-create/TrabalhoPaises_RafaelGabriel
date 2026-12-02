@@ -1,11 +1,15 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useEffect, useState } from "react";
+import "./App.css";
+
+const API_URL = "http://localhost:3000/paises";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [paises, setPaises] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState("Todas");
+  const [erro, setErro] = useState("");
+
 
   async function fetchPaises() {
     try {
@@ -21,20 +25,82 @@ function App() {
       const data = await response.json();
       setPaises(data);
     } catch (error) {
-      setErro("Não foi possível ligar ao servidor. Verifica se o Express está ativo.");
+      setErro(
+        "Não foi possível ligar ao servidor. Verifica se o Express está ativo."
+      );
       console.error(error);
     } finally {
       setLoading(false);
     }
+  
   }
 
+  const paisesVisiveis = paises.filter(
+    (pais) => filter === "Todas" || pais.continente === filter
+  );
+
+  const continentes = [
+    ...new Set(paises.map((pais) => pais.continente))
+  ];
+
+  useEffect(() => {
+    fetchPaises();
+  }, []);
+
   return (
-    <div>
-      <h1>World Collection</h1>
-      <p></p>
+    <div className="app">
+      <header>
+        <h1>World Collection</h1>
+        <p>A minha coleção de países</p>
+      </header>
+
+      <main>
+        <h2>Lista de Países</h2>
+        
+        <div>
+          <button onClick={() => setFilter("Todas")}>
+            Todos
+          </button>
+          {continentes.map((continente) => (
+            <button
+              key={continente}
+              onClick={() => setFilter(continente)}
+            >
+              {continente}
+            </button>
+          ))}
+        </div>
+
+        {loading && <p>A carregar países...</p>}
+
+        {erro && (
+          <div className="error">
+            <p>{erro}</p>
+            <button onClick={fetchPaises}>Tentar novamente</button>
+          </div>
+        )}
+
+        {!loading && !erro && paises.length === 0 && (
+          <p>Ainda não existem países na coleção.</p>
+        )}
+
+        <div className="paises-lista">
+          {paisesVisiveis.map((pais) => (
+            <div className="pais-card" key={pais.id}>
+              <img
+                className="bandeira"
+                src={pais.bandeira}
+                alt={`Bandeira de ${pais.nome}`}
+              />
+              <h3>{pais.nome}</h3>
+              <p>Capital: {pais.capital}</p>
+              <p>Continente: {pais.continente}</p>
+            </div>
+          ))}
+        </div>
+      </main>
     </div>
   );
 }
 
-
-export default App
+export default App;
