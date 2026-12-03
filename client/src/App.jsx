@@ -1,15 +1,17 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
+import GerirPaises from "./GerirPaises";
 
 const API_URL = "http://localhost:3000/paises";
 
 function App() {
+  const [pagina, setPagina] = useState("inicio");
+
   const [paises, setPaises] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("Todas");
   const [erro, setErro] = useState("");
-
 
   async function fetchPaises() {
     try {
@@ -24,15 +26,14 @@ function App() {
 
       const data = await response.json();
       setPaises(data);
+
     } catch (error) {
       setErro(
         "Não foi possível ligar ao servidor. Verifica se o Express está ativo."
       );
-      console.error(error);
     } finally {
       setLoading(false);
     }
-  
   }
 
   const paisesVisiveis = paises.filter(
@@ -49,56 +50,78 @@ function App() {
 
   return (
     <div className="app">
-      <header>
-        <h1>World Collection</h1>
-        <p>A minha coleção de países</p>
-      </header>
 
-      <main>
-        <h2>Lista de Países</h2>
-        
-        <div>
-          <button onClick={() => setFilter("Todas")}>
-            Todos
-          </button>
-          {continentes.map((continente) => (
-            <button
-              key={continente}
-              onClick={() => setFilter(continente)}
-            >
-              {continente}
+      {pagina === "inicio" ? (
+
+        <>
+          <header>
+            <h1>World Collection</h1>
+            <p>A minha coleção de países</p>
+          </header>
+
+          <main>
+            <h2>Lista de Países</h2>
+
+            <button onClick={() => setPagina("gerir")}>
+              Gerir Países
             </button>
-          ))}
-        </div>
 
-        {loading && <p>A carregar países...</p>}
+            <div>
+              <button onClick={() => setFilter("Todas")}>
+                Todos
+              </button>
 
-        {erro && (
-          <div className="error">
-            <p>{erro}</p>
-            <button onClick={fetchPaises}>Tentar novamente</button>
-          </div>
-        )}
-
-        {!loading && !erro && paises.length === 0 && (
-          <p>Ainda não existem países na coleção.</p>
-        )}
-
-        <div className="paises-lista">
-          {paisesVisiveis.map((pais) => (
-            <div className="pais-card" key={pais.id}>
-              <img
-                className="bandeira"
-                src={pais.bandeira}
-                alt={`Bandeira de ${pais.nome}`}
-              />
-              <h3>{pais.nome}</h3>
-              <p>Capital: {pais.capital}</p>
-              <p>Continente: {pais.continente}</p>
+              {continentes.map((continente) => (
+                <button
+                  key={continente}
+                  onClick={() => setFilter(continente)}
+                >
+                  {continente}
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
-      </main>
+
+            {loading && <p>A carregar países...</p>}
+
+            {erro && (
+              <div className="error">
+                <p>{erro}</p>
+                <button onClick={fetchPaises}>Tentar novamente</button>
+              </div>
+            )}
+
+            {!loading && !erro && paises.length === 0 && (
+              <p>Ainda não existem países na coleção.</p>
+            )}
+
+            <div className="paises-lista">
+              {paisesVisiveis.map((pais) => (
+                <div className="pais-card" key={pais.id}>
+                  <img
+                    className="bandeira"
+                    src={pais.bandeira}
+                    alt={`Bandeira de ${pais.nome}`}
+                  />
+                  <h3>{pais.nome}</h3>
+                  <p>Capital: {pais.capital}</p>
+                  <p>Continente: {pais.continente}</p>
+                </div>
+              ))}
+            </div>
+          </main>
+        </>
+
+      ) : (
+
+        <GerirPaises
+          voltar={() => {
+            setPagina("inicio");
+            fetchPaises();
+          }}
+        />
+
+      )}
+
     </div>
   );
 }
