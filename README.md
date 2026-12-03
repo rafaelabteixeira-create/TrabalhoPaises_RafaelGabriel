@@ -120,4 +120,4 @@ Para parar qualquer um dos processos, utiliza "Ctrl + C" no respetivo terminal.
 
 ## Avaliação do Gabriel
 
-O meu colega Gabriel como sendo encarregue da parte do servidor consegui-o fazer várias funcionalidades mesmo estando doente colaborou comigo e debatemos ideas como por exemplo como devia eu como encarregue do front-end adicionar a parte de criação de novos países. 
+O meu colega Gabriel, sendo encarregue da parte do servidor conseguiu implementar várias funcionalidades mesmo estando doente. Colaborou comigo e debatemos ideas, por exemplo: adicionar uma nova página especifica para a criação e gestão de países.
