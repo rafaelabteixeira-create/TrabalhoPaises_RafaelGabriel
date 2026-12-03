@@ -121,3 +121,7 @@ Para parar qualquer um dos processos, utiliza "Ctrl + C" no respetivo terminal.
 ## Avaliação do Gabriel
 
 O meu colega Gabriel, sendo encarregue da parte do servidor conseguiu implementar várias funcionalidades mesmo estando doente. Colaborou comigo e debatemos ideas, por exemplo: adicionar uma nova página especifica para a criação e gestão de países.
+
+## Avaliação do Rafael
+
+O meu colega Rafael consegui-me ajudar bastante quando eu estava doente, e conseguiu fazer a sua parte perfeitamente. Quando estávamos a discutir ideias para a forma como criaríamos e apagaríamos países, o Rafael deixou-me escolher a opção que me sentia mais comfortável a fazer.
