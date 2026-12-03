@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./App.css";
 import GerirPaises from "./GerirPaises";
@@ -11,6 +10,7 @@ function App() {
   const [paises, setPaises] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("Todas");
+  const [pesquisa, setPesquisa] = useState("");
   const [erro, setErro] = useState("");
 
   async function fetchPaises() {
@@ -36,13 +36,19 @@ function App() {
     }
   }
 
-  const paisesVisiveis = paises.filter(
-    (pais) => filter === "Todas" || pais.continente === filter
-  );
-
   const continentes = [
     ...new Set(paises.map((pais) => pais.continente))
   ];
+
+  const paisesVisiveis = paises.filter((pais) => {
+    const correspondeContinente =
+      filter === "Todas" || pais.continente === filter;
+
+    const correspondePesquisa =
+      pais.nome.toLowerCase().includes(pesquisa.toLowerCase());
+
+    return correspondeContinente && correspondePesquisa;
+  });
 
   useEffect(() => {
     fetchPaises();
@@ -65,6 +71,12 @@ function App() {
             <button onClick={() => setPagina("gerir")}>
               Gerir Países
             </button>
+            <input
+              type="text"
+              placeholder="Pesquisar país..."
+              value={pesquisa}
+              onChange={(e) => setPesquisa(e.target.value)}
+            />
 
             <div>
               <button onClick={() => setFilter("Todas")}>
@@ -90,24 +102,32 @@ function App() {
               </div>
             )}
 
+
             {!loading && !erro && paises.length === 0 && (
               <p>Ainda não existem países na coleção.</p>
             )}
 
             <div className="paises-lista">
-              {paisesVisiveis.map((pais) => (
-                <div className="pais-card" key={pais.id}>
-                  <img
-                    className="bandeira"
-                    src={pais.bandeira}
-                    alt={`Bandeira de ${pais.nome}`}
-                  />
-                  <h3>{pais.nome}</h3>
-                  <p>Capital: {pais.capital}</p>
-                  <p>Continente: {pais.continente}</p>
-                </div>
-              ))}
+              {
+                paisesVisiveis.filter(pais =>
+                  pais.nome.toLowerCase().includes(pesquisa.toLowerCase())
+                )
+                  .map((pais) => (
+                    <div className="pais-card" key={pais.id}>
+                      <img
+                        className="bandeira"
+                        src={pais.bandeira}
+                        alt={`Bandeira de ${pais.nome}`}
+                      />
+                      <h3>{pais.nome}</h3>
+                      <p>Capital: {pais.capital}</p>
+                      <p>Continente: {pais.continente}</p>
+                    </div>
+                  ))
+
+              }
             </div>
+
           </main>
         </>
 
