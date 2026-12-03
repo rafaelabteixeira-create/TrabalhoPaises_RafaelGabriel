@@ -25,6 +25,10 @@ main h2 {
   gap: 12px;
 }
 
+.centrar{
+  align-items: center;
+}
+
 .pais-card {
  background-color: rgb(209, 209, 209);
   color: #1e293b;

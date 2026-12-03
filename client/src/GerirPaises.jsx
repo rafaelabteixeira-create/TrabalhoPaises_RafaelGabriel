@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const API_URL = "http://localhost:3000";
 
-function GerirPaises() {
+function GerirPaises({ voltar }) {
     const [paises, setPaises] = useState([]);
     const [nome, setNome] = useState("");
     const [capital, setCapital] = useState("");
@@ -100,10 +100,15 @@ function GerirPaises() {
             <header>
                 <h1>Gerir Países</h1>
                 <p>Adiciona ou remove países da tua coleção.</p>
+
             </header>
 
             <main>
-
+                <div className="centrar">
+                    <button onClick={voltar}>
+                        Voltar à Página Principal
+                    </button>
+                    </div>
                 <section>
                     <h2>Adicionar País</h2>
 

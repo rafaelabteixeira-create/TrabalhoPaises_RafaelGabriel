@@ -79,7 +79,7 @@ function App() {
                 value={pesquisa}
                 onChange={(e) => setPesquisa(e.target.value)}
               />
-              </div>
+            </div>
 
             <div>
               <button onClick={() => setFilter("Todas")}>
