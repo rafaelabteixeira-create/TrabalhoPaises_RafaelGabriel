@@ -71,12 +71,15 @@ function App() {
             <button onClick={() => setPagina("gerir")}>
               Gerir Países
             </button>
-            <input
-              type="text"
-              placeholder="Pesquisar país..."
-              value={pesquisa}
-              onChange={(e) => setPesquisa(e.target.value)}
-            />
+            <p></p>
+            <div className="barra-pesquisa">
+              <input
+                type="text"
+                placeholder="Pesquisar país..."
+                value={pesquisa}
+                onChange={(e) => setPesquisa(e.target.value)}
+              />
+              </div>
 
             <div>
               <button onClick={() => setFilter("Todas")}>

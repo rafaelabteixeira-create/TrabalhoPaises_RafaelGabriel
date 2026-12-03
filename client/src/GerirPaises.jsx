@@ -5,7 +5,6 @@ const API_URL = "http://localhost:3000";
 
 function GerirPaises() {
     const [paises, setPaises] = useState([]);
-
     const [nome, setNome] = useState("");
     const [capital, setCapital] = useState("");
     const [continente, setContinente] = useState("");
